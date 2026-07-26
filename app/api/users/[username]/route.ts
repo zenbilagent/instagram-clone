@@ -35,7 +35,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ usernam
 
   return NextResponse.json({
     ...user,
-    posts: user.posts.map(p => ({
+    posts: user.posts.map((p: any) => ({
       ...p,
       likedByMe: tokenUser ? (p.likes as { id: string }[]).length > 0 : false,
       likes: undefined,

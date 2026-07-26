@@ -16,7 +16,7 @@ export default async function Home() {
     },
   })
 
-  const postsWithLikeStatus = posts.map(p => ({
+  const postsWithLikeStatus = posts.map((p: any) => ({
     ...p,
     likedByMe: tokenUser ? (p.likes as { id: string }[]).length > 0 : false,
     likes: undefined,
@@ -31,7 +31,7 @@ export default async function Home() {
         </div>
       ) : (
         <div className="space-y-8">
-          {postsWithLikeStatus.map(post => (
+          {postsWithLikeStatus.map((post: any) => (
             <Post key={post.id} post={post} />
           ))}
         </div>

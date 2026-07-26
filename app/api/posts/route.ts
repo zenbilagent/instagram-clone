@@ -25,9 +25,9 @@ export async function GET(req: Request) {
   const total = await prisma.post.count()
 
   return NextResponse.json({
-    posts: posts.map(p => ({
+    posts: posts.map((p: any) => ({
       ...p,
-      likedByMe: tokenUser ? p.likes.length > 0 : false,
+      likedByMe: tokenUser ? (p.likes as { id: string }[]).length > 0 : false,
       likes: undefined,
     })),
     total,
