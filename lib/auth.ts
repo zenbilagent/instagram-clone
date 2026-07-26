@@ -1,9 +1,13 @@
 import jwt from 'jsonwebtoken'
 import { cookies } from 'next/headers'
 
-const SECRET_KEY: string = process.env.AUTH_SECRET ?? (() => {
-  throw new Error('AUTH_SECRET tanimli degil')
-})()
+// Import aninda okunmaz: next build sirasinda env yok, modul govdesinde
+// throw etmek "Failed to collect page data" ile build'i dusurur.
+function getSecretKey(): string {
+  const secret = process.env.AUTH_SECRET
+  if (!secret) throw new Error('AUTH_SECRET tanimli degil')
+  return secret
+}
 
 export interface TokenPayload {
   userId: string
@@ -11,11 +15,11 @@ export interface TokenPayload {
 }
 
 export function signToken(payload: TokenPayload): string {
-  return jwt.sign(payload, SECRET_KEY, { expiresIn: '7d' })
+  return jwt.sign(payload, getSecretKey(), { expiresIn: '7d' })
 }
 
 export function verifyToken(token: string): TokenPayload {
-  const decoded = jwt.verify(token, SECRET_KEY) as TokenPayload
+  const decoded = jwt.verify(token, getSecretKey()) as TokenPayload
   return decoded
 }
 
